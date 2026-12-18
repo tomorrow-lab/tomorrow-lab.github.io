@@ -28,6 +28,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -51,9 +86,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-001f2c589933587572cc504623b1120c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-09f1f252aba2505c36645b6e4d0c3f90.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-278e84c50f2f3bc7b74f067716c42878.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-09f1f252aba2505c36645b6e4d0c3f90.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-3d659f6ed5eea386030106c22a40655d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4bb2568329067058c0f9a3808d4d608f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-3d659f6ed5eea386030106c22a40655d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -346,6 +381,12 @@ gtag('config', 'G-31EWCYNR0V', { 'anonymize_ip': true});
   <li><a href="#monapdfsa" id="toc-monapdfsa" class="nav-link active" data-scroll-target="#monapdfsa">MonaPDFsa</a></li>
   <li><a href="#개발-배경" id="toc-개발-배경" class="nav-link" data-scroll-target="#개발-배경">개발 배경</a>
   <ul class="collapse">
+  <li><a href="#주요-기능-v0.3.1" id="toc-주요-기능-v0.3.1" class="nav-link" data-scroll-target="#주요-기능-v0.3.1">주요 기능 (v0.3.1)</a>
+  <ul class="collapse">
+  <li><a href="#pdf-검열-pdf-redaction" id="toc-pdf-검열-pdf-redaction" class="nav-link" data-scroll-target="#pdf-검열-pdf-redaction">PDF 검열 (PDF Redaction)</a></li>
+  <li><a href="#페이지-관리-page-organizer" id="toc-페이지-관리-page-organizer" class="nav-link" data-scroll-target="#페이지-관리-page-organizer">페이지 관리 (Page Organizer)</a></li>
+  <li><a href="#용량-최적화-및-성능" id="toc-용량-최적화-및-성능" class="nav-link" data-scroll-target="#용량-최적화-및-성능">용량 최적화 및 성능</a></li>
+  </ul></li>
   <li><a href="#screenshots" id="toc-screenshots" class="nav-link" data-scroll-target="#screenshots">Screenshots</a>
   <ul class="collapse">
   <li><a href="#모자이크-검열" id="toc-모자이크-검열" class="nav-link" data-scroll-target="#모자이크-검열">1. 모자이크 검열</a></li>
@@ -353,6 +394,7 @@ gtag('config', 'G-31EWCYNR0V', { 'anonymize_ip': true});
   <li><a href="#페이지-관리-및-재배열" id="toc-페이지-관리-및-재배열" class="nav-link" data-scroll-target="#페이지-관리-및-재배열">3. 페이지 관리 및 재배열</a></li>
   <li><a href="#파일-크기-최적화" id="toc-파일-크기-최적화" class="nav-link" data-scroll-target="#파일-크기-최적화">4. 파일 크기 최적화</a></li>
   </ul></li>
+  <li><a href="#macos-설치-안내" id="toc-macos-설치-안내" class="nav-link" data-scroll-target="#macos-설치-안내">macOS 설치 안내</a></li>
   <li><a href="#주요-기술-스택" id="toc-주요-기술-스택" class="nav-link" data-scroll-target="#주요-기술-스택">주요 기술 스택</a></li>
   </ul></li>
   <li><a href="#repository" id="toc-repository" class="nav-link" data-scroll-target="#repository">Repository</a></li>
@@ -394,7 +436,7 @@ gtag('config', 'G-31EWCYNR0V', { 'anonymize_ip': true});
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 7, 2026</p>
+      <p class="date-modified">December 18, 2026</p>
     </div>
   </div>
     
@@ -407,13 +449,41 @@ gtag('config', 'G-31EWCYNR0V', { 'anonymize_ip': true});
 
 <section id="monapdfsa" class="level1">
 <h1>MonaPDFsa</h1>
-<p>MonaPDFsa는 일상적인 업무와 연구 과정에서 꼭 필요한 최소한의 핵심 기능만을 담아 제작한 데스크톱 PDF 파일 편집 도구입니다. 완전히 무료이며 오픈소스로 공개되어 있습니다.</p>
-<p>Rust 언어 기반의 Tauri v2 프레임워크와 React, TypeScript, Tailwind CSS를 결합하여 제작되었습니다. 기존의 무거운 일렉트론(Electron) 앱과 달리 매우 가볍고 빠르며, Windows, macOS, Linux 등 다양한 운영체제를 완벽하게 지원합니다.</p>
+<p>MonaPDFsa는 일상적인 업무와 연구 과정에서 꼭 필요한 핵심 기능만을 담아 제작한 무료 오픈소스 데스크톱 PDF 편집 도구입니다. PDF 뷰어, 민감 정보 검열(Redaction), 페이지 관리, 파일 용량 최적화 기능을 제공합니다.</p>
+<p>Rust 언어 기반의 Tauri v2 프레임워크와 React, TypeScript, Tailwind CSS를 결합하여 제작되었으며, Windows, macOS, Linux 환경을 모두 지원합니다.</p>
 </section>
 <section id="개발-배경" class="level1">
 <h1>개발 배경</h1>
 <p>연구 문서, 논문 초안, 개인 증빙 서류 등을 다룰 때 특정 개인정보나 민감한 연구 데이터를 가리거나 페이지를 병합해야 하는 경우가 자주 발생합니다. 대다수의 온라인 무료 PDF 도구들은 문서를 외부 서버로 업로드해야 하므로 중요한 기밀이나 개인정보 유출 위험이 존재합니다.</p>
 <p>MonaPDFsa는 외부 서버와 일체 통신하지 않고 사용자의 로컬 컴퓨터 내에서 모든 렌더링과 편집 연산을 완결하도록 설계하여 철저한 개인정보 보호와 보안성을 보장합니다.</p>
+<section id="주요-기능-v0.3.1" class="level2">
+<h2 class="anchored" data-anchor-id="주요-기능-v0.3.1">주요 기능 (v0.3.1)</h2>
+<section id="pdf-검열-pdf-redaction" class="level3">
+<h3 class="anchored" data-anchor-id="pdf-검열-pdf-redaction">PDF 검열 (PDF Redaction)</h3>
+<ul>
+<li><strong>모자이크, 블랙아웃, 화이트아웃</strong>: 페이지 위 원하는 영역에 마스킹 상자를 그려 민감한 내용을 가립니다.</li>
+<li><strong>텍스트 영구 제거</strong>: 마스킹된 영역 내부의 PDF 텍스트 연산자와 주석을 영구적으로 제거하여 복사, 검색, OCR을 통한 복원을 차단합니다.</li>
+<li><strong>High-DPI 좌표 지원</strong>: Retina 및 고해상도(High-DPI) 디스플레이에서도 마스킹 위치와 크기를 정확하게 유지합니다.</li>
+<li><strong>미저장 편집 보존</strong>: 파일 크기 최적화를 실행할 때도 아직 저장하지 않은 검열 편집 내역을 그대로 유지합니다.</li>
+</ul>
+</section>
+<section id="페이지-관리-page-organizer" class="level3">
+<h3 class="anchored" data-anchor-id="페이지-관리-page-organizer">페이지 관리 (Page Organizer)</h3>
+<ul>
+<li><strong>페이지 재배열</strong>: 페이지 카드를 드래그 앤 드롭하여 손쉽게 순서를 변경합니다.</li>
+<li><strong>PDF 및 이미지 병합</strong>: 여러 개의 PDF 파일과 JPG, PNG 이미지를 하나의 문서로 병합합니다.</li>
+<li><strong>회전 및 삭제</strong>: 페이지를 90도 단위로 회전하거나 불필요한 페이지를 삭제합니다.</li>
+<li><strong>분할 저장</strong>: 가위 아이콘으로 분할 지점을 지정한 뒤, 선택한 폴더에 번호가 매겨진 여러 개의 PDF 파일로 저장할 수 있습니다.</li>
+</ul>
+</section>
+<section id="용량-최적화-및-성능" class="level3">
+<h3 class="anchored" data-anchor-id="용량-최적화-및-성능">용량 최적화 및 성능</h3>
+<ul>
+<li><strong>목표 용량 압축</strong>: 목표 파일 크기(MB)를 직접 입력하거나 프리셋(<code>75%</code>, <code>50%</code>, <code>25%</code>)을 선택하여 용량을 줄입니다.</li>
+<li><strong>공유 인메모리 세션</strong>: 원본 PDF를 <code>SessionStore</code>(256 MiB 제한)에 유지하고, 열린 PDF.js 문서 매니저에서 썸네일을 직접 렌더링하여 빠른 반응 속도를 제공합니다.</li>
+</ul>
+</section>
+</section>
 <section id="screenshots" class="level2">
 <h2 class="anchored" data-anchor-id="screenshots">Screenshots</h2>
 <section id="모자이크-검열" class="level3">
@@ -429,25 +499,38 @@ gtag('config', 'G-31EWCYNR0V', { 'anonymize_ip': true});
 <section id="페이지-관리-및-재배열" class="level3">
 <h3 class="anchored" data-anchor-id="페이지-관리-및-재배열">3. 페이지 관리 및 재배열</h3>
 <p><a href="./pdf_manager.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="./pdf_manager.png" class="img-fluid"></a></p>
-<p>문서의 각 페이지 썸네일을 시각적으로 보면서 마우스 드래그 앤 드롭으로 페이지 순서를 변경할 수 있습니다. 툴바의 아이콘을 클릭하여 특정 페이지를 90도 단위로 회전하거나, 불필요한 페이지를 삭제하거나, 별도의 파일로 분할 및 병합하여 저장할 수 있습니다.</p>
+<p>문서의 각 페이지 썸네일을 시각적으로 보면서 마우스 드래그 앤 드롭으로 페이지 순서를 변경할 수 있습니다. 카드 컨트롤을 통해 특정 페이지를 90도 단위로 회전하거나, 분할 지점을 지정하거나, 불필요한 페이지를 삭제한 뒤 하나의 병합된 PDF 또는 여러 개의 분할된 PDF로 저장할 수 있습니다.</p>
 </section>
 <section id="파일-크기-최적화" class="level3">
 <h3 class="anchored" data-anchor-id="파일-크기-최적화">4. 파일 크기 최적화</h3>
 <p><a href="./pdf_compressed.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="./pdf_compressed.png" class="img-fluid"></a></p>
-<p>목표 파일 크기를 MB 단위로 설정하여 용량을 줄일 수 있습니다. 해상도와 압축률에 따라 75%, 50%, 25% 등의 직관적인 프리셋 옵션을 제공하여 대용량 PDF를 이메일 첨부나 웹 업로드 규격에 맞게 최적화합니다.</p>
+<p>목표 파일 크기를 MB 단위로 설정하거나 <code>75%</code>, <code>50%</code>, <code>25%</code> 프리셋 옵션을 선택하여 대용량 PDF를 이메일 첨부나 웹 업로드 규격에 맞게 최적화합니다.</p>
 <blockquote class="blockquote">
 <p>용량을 압축하면 이미지의 해상도 품질이 함께 조정되므로 용도에 맞는 적절한 프리셋을 선택하는 것이 권장됩니다.</p>
 </blockquote>
 </section>
 </section>
+<section id="macos-설치-안내" class="level2">
+<h2 class="anchored" data-anchor-id="macos-설치-안내">macOS 설치 안내</h2>
+<p>공증되지 않은(Unnotarized) macOS 빌드를 실행할 경우 Gatekeeper에서 다음과 같은 경고가 표시될 수 있습니다.</p>
+<blockquote class="blockquote">
+<p>“MonaPDFsa” is damaged and can’t be opened. You should move it to the Trash.</p>
+</blockquote>
+<p>터미널에서 아래 명령어 중 하나를 실행하여 격리(quarantine) 속성을 제거하면 정상적으로 실행할 수 있습니다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 설치된 앱의 격리 속성 제거</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">xattr</span> <span class="at">-cr</span> /Applications/MonaPDFsa.app</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 또는 다운로드한 DMG 파일의 격리 속성 제거</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">xattr</span> <span class="at">-d</span> com.apple.quarantine MonaPDFsa.dmg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
 <section id="주요-기술-스택" class="level2">
 <h2 class="anchored" data-anchor-id="주요-기술-스택">주요 기술 스택</h2>
 <ul>
-<li>백엔드 런타임: Rust, Tauri v2</li>
-<li>프론트엔드 프레임워크: React 18, TypeScript</li>
-<li>스타일링: Tailwind CSS</li>
-<li>PDF 렌더링 엔진: PDF.js 기반 로컬 렌더링</li>
-<li>지원 플랫폼: Windows, macOS, Linux</li>
+<li><strong>백엔드 및 코어 엔진</strong>: Rust (<code>crates/monapdfsa-core</code>), Tauri v2 (<code>src-tauri</code>)</li>
+<li><strong>프론트엔드 프레임워크</strong>: React, TypeScript (<code>src</code>)</li>
+<li><strong>스타일링</strong>: Tailwind CSS</li>
+<li><strong>PDF 렌더링 엔진</strong>: PDF.js 기반 로컬 렌더링</li>
+<li><strong>지원 플랫폼</strong>: Windows (<code>.exe</code>/<code>.msi</code>), macOS (<code>.dmg</code>), Linux (<code>.deb</code>/<code>.AppImage</code>)</li>
 </ul>
 <hr>
 </section>
